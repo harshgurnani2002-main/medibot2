@@ -37,6 +37,9 @@ INSTALLED_APPS = [
     'MyApp',
     'crispy_forms',
     'widget_tweaks',
+    'crispy_bootstrap4',
+    'medibot',
+    'django_extensions',
 ]
 
 MIDDLEWARE = [
@@ -132,3 +135,9 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'MyProject', 'static'),
     os.path.join(BASE_DIR, 'static'),
 ]
+
+SECRET_KEY = '95etdy4i3mp^)!-f7_xtbz&-tsubqh#!-c5t#zar8g6t@=9@ed'
+
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
+CRISPY_TEMPLATE_PACK = "bootstrap4"

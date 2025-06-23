@@ -768,21 +768,46 @@ def admin_add_appointment(request):
     appointmentForm = PatientAppointmentForm()
     mydict = {'appointmentForm': appointmentForm}
 
+    # if request.method == 'POST':
+    #     appointmentForm = PatientAppointmentForm(request.POST)
+    #     if appointmentForm.is_valid():
+    #         appointment = appointmentForm.save(commit=False)
+    #         appointment.doctorId = request.POST.get('doctorId')
+    #         appointment.patientId = request.POST.get('patientId')
+    #         appointment.doctorName = User.objects.get(
+    #             id=request.POST.get('doctorId')).first_name
+    #         appointment.patientName = User.objects.get(
+    #             id=request.POST.get('patientId')).first_name
+    #         appointment.status = True
+    #         appointment.save()
+    #         return HttpResponseRedirect('admin_view_appointment')
+    #     else:
+    #         print(appointmentForm.errors)
     if request.method == 'POST':
         appointmentForm = PatientAppointmentForm(request.POST)
         if appointmentForm.is_valid():
             appointment = appointmentForm.save(commit=False)
             appointment.doctorId = request.POST.get('doctorId')
             appointment.patientId = request.POST.get('patientId')
-            appointment.doctorName = User.objects.get(
-                id=request.POST.get('doctorId')).first_name
-            appointment.patientName = User.objects.get(
-                id=request.POST.get('patientId')).first_name
+
+            try:
+                doctor = User.objects.get(id=request.POST.get('doctorId'))
+                appointment.doctorName = doctor.first_name
+            except User.DoesNotExist:
+                appointment.doctorName = 'Unknown'
+
+            try:
+                patient = User.objects.get(id=request.POST.get('patientId'))
+                appointment.patientName = patient.first_name
+            except User.DoesNotExist:
+                appointment.patientName = 'Unknown'
+
             appointment.status = True
             appointment.save()
             return HttpResponseRedirect('admin_view_appointment')
         else:
             print(appointmentForm.errors)
+
 
     else:  # no POST yet
         appointmentForm = PatientAppointmentForm()

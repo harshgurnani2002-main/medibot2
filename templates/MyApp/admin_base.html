@@ -13,17 +13,30 @@
     <div class="navbar">
         <a>Admin Dashboard</a>
 
-        <button>
-            <span class="label"><a href="{% url 'MyApp:logout' %}" class="logoutbtn"
-                    style="font-size:18px; text-align: center;">Logout</a></span>
-            <span class="icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                    <path fill="none" d="M0 0h24v24H0z"></path>
-                    <path fill="currentColor"
-                        d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"></path>
-                </svg>
-            </span>
-        </button>
+<!--        <button>-->
+<!--            <span class="label"><a href="{% url 'MyApp:logout' %}" class="logoutbtn"-->
+<!--                    style="font-size:18px; text-align: center;">Logout</a></span>-->
+<!--            <span class="icon">-->
+<!--                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">-->
+<!--                    <path fill="none" d="M0 0h24v24H0z"></path>-->
+<!--                    <path fill="currentColor"-->
+<!--                        d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"></path>-->
+<!--                </svg>-->
+<!--            </span>-->
+<!--        </button>-->
+        <form action="{% url 'MyApp:logout' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="logoutbtn" style="border:none; background:none; cursor:pointer; display:flex; align-items:center; gap:8px;">
+        <span class="label" style="font-size:18px; text-align:center;">Logout</span>
+        <span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                <path fill="none" d="M0 0h24v24H0z"></path>
+                <path fill="currentColor" d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"></path>
+            </svg>
+        </span>
+    </button>
+</form>
+
     </div>
     <div class="sidebar">
         <div class="userprofile">
@@ -48,26 +61,23 @@
             margin-bottom: 0px;
         }
 
-        .navbar {
-            overflow: hidden;
-            height: 75px;
-            width: 100%;
-            padding-top: 22px;
-            z-index: 1;
-            top: 0;
-            position: fixed;
-            display: block;
-            max-width: 1200px;
-            mask-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #ffffff 25%, #ffffff 75%, rgba(255, 255, 255, 0) 100%);
-            margin: 0 auto;
-            background-color: #caf1f3;
-        }
+            .navbar {
+        background-color: #1f2937; /* Solid dark gray */
+        padding: 12px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+
 
         .navbar a {
             float: left;
             display: block;
             font-size: 26px;
-            color: black;
+            color: white;
             text-align: center;
             padding-left: 20px;
             text-decoration: none;

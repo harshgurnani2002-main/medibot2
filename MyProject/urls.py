@@ -28,6 +28,9 @@ urlpatterns = [
     path('logout/', include('MyApp.urls')),
 
 
+
+
+
     path('patientlogin/', include('MyApp.urls')),
     path('patientsignup/', include('MyApp.urls')),
     path('patient_dashboard/', include('MyApp.urls')),
@@ -84,4 +87,5 @@ urlpatterns = [
     path('delete_appointment/<int:pk>', include('MyApp.urls')),
 
     path('admin/', admin.site.urls),
+
 ]

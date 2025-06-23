@@ -1,7 +1,8 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 from MyApp import views
 from django.contrib.auth.views import LoginView, LogoutView
+from medibot.views import chatbot_view
 
 app_name = "MyApp"
 
@@ -13,7 +14,7 @@ urlpatterns = [
     path('home_book_appointment/', views.home_book_appointment,
          name="home_book_appointment"),
     path('logout/', LogoutView.as_view(template_name='MyApp/home.html'), name='logout'),
-
+    path('chatbot/', chatbot_view, name='medibot'),
 
     path('patientlogin/', views.PatientLogin, name="patientlogin"),
     path('patientsignup/', views.PatientSignUp, name="patientsignup"),
@@ -87,4 +88,6 @@ urlpatterns = [
          views.reject_appointment, name='reject_appointment'),
     path('delete_appointment/<int:pk>',
          views.delete_appointment, name='delete_appointment'),
+
+
 ]
