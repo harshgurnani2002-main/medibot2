@@ -15,7 +15,7 @@
     <nav>
         <ul>
             <li>
-                <a>Patient Information</a>
+                <a style="color: white">Patient Information</a>
             </li>
             <li>
                 <a href="#">About</a>
@@ -23,9 +23,18 @@
             <li>
                 <a href="#">Services</a>
             </li>
+<!--            <li>-->
+<!--                <a href="{% url 'MyApp:logout' %}" class="logoutbtn">Logout</a>-->
+<!--            </li>-->
             <li>
-                <a href="{% url 'MyApp:logout' %}" class="logoutbtn">Logout</a>
-            </li>
+    <form action="{% url 'MyApp:logout' %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="logoutbtn" style="border:none; background:none; cursor:pointer; font-size:18px; text-align:center;">
+            Logout
+        </button>
+    </form>
+</li>
+
         </ul>
     </nav>
     <div class="sidebar">
@@ -53,38 +62,41 @@
             margin-bottom: 0px;
         }
 
-        nav {
-            max-width: 1200px;
-            mask-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #ffffff 25%, #ffffff 75%, rgba(255, 255, 255, 0) 100%);
-            margin: 0 auto;
-            background-color: #caf1f3;
-        }
+    nav {
 
-        nav ul {
-            text-align: center;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 25%, rgba(255, 255, 255, 0.2) 75%, rgba(255, 255, 255, 0) 100%);
-            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1), inset 0 0 1px rgba(255, 255, 255, 0.6);
-        }
+    margin: 0 auto;
+    background-color: #1f2937; /* solid dark gray */
+}
 
-        nav ul li {
-            display: inline-block;
-        }
+       nav ul {
+    text-align: center;
+    background-color: #1f2937; /* solid dark gray */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* subtle shadow */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 
-        nav ul li a {
-            padding: 18px;
-            font-family: "Open Sans";
-            text-transform: uppercase;
-            color: rgba(0, 35, 122, 0.5);
-            font-size: 18px;
-            text-decoration: none;
-            display: block;
-        }
+nav ul li {
+    display: inline-block;
+}
 
-        nav ul li a:hover {
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1), inset 0 0 1px rgba(255, 255, 255, 0.6);
-            background: rgba(255, 255, 255, 0.1);
-            color: rgba(0, 35, 122, 0.7);
-        }
+nav ul li a {
+    padding: 18px 20px;
+    font-family: "Open Sans", sans-serif;
+    text-transform: uppercase;
+    color: #ffffff;
+    font-size: 16px;
+    text-decoration: none;
+    display: block;
+    transition: background 0.3s, color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #374151; /* slightly lighter gray on hover */
+    color: #facc15; /* soft yellow on hover */
+    border-radius: 4px;
+}
 
         .sidebar .userprofile {
             background-color: #0e1326;
